@@ -66,11 +66,17 @@ const Map: React.FC = () => {
       const bounds = new mapboxgl.LngLatBounds();
 
       if (parcelas.length === 0) {
-        // Si no hay parcelas, no cambiamos la vista
         return;
       }
 
-      parcelas.forEach((parcela) => {
+      // Ordenar las parcelas por nombre de cultivo (puedes ajustar el criterio de ordenación)
+      const parcelasOrdenadas = [...parcelas].sort((a, b) => {
+        if (a.tipo_cultivo < b.tipo_cultivo) return -1;
+        if (a.tipo_cultivo > b.tipo_cultivo) return 1;
+        return 0;
+      });
+
+      parcelasOrdenadas.forEach((parcela) => {
         const { longitud, latitud } = parcela;
 
         if (
@@ -89,15 +95,18 @@ const Map: React.FC = () => {
           .setLngLat(coords)
           .setPopup(
             new mapboxgl.Popup().setHTML(`
-              <strong>${parcela.nombre}</strong><br/>
-              Cultivo: ${parcela.tipo_cultivo}<br/>
-              Responsable: ${parcela.responsable}<br/>
-              Zona: ${parcela.ubicacion}<br/>
-              Último Riego: ${formatearFecha(parcela.ultimo_riego)}<br/>
-              Sensor: 🌡️ ${parcela.sensor?.temperatura}°C, 
-              💧 ${parcela.sensor?.humedad}%, 
-              🌧️ ${parcela.sensor?.lluvia}mm,
-               ☀️ ${parcela.sensor?.sol}<br/>
+              <div style="text-align: center;">
+                <strong>${parcela.nombre}</strong><br/>
+                <em>Cultivo: ${parcela.tipo_cultivo}</em><br/>
+                Responsable: ${parcela.responsable}<br/>
+                Zona: ${parcela.ubicacion}<br/>
+                <small>Último Riego: ${formatearFecha(parcela.ultimo_riego)}</small><br/>
+                <strong>Sensor:</strong><br/>
+                🌡️ ${parcela.sensor?.temperatura}°C, 
+                💧 ${parcela.sensor?.humedad}%, 
+                🌧️ ${parcela.sensor?.lluvia}mm,
+                ☀️ ${parcela.sensor?.sol}<br/>
+              </div>
             `)
           )
           .addTo(currentMap);
@@ -106,11 +115,9 @@ const Map: React.FC = () => {
         bounds.extend(coords);
       });
 
-      // Ajustar el mapa para que se enfoque en las parcelas
       if (!bounds.isEmpty()) {
         currentMap.fitBounds(bounds, { padding: 80, duration: 1000 });
       } else {
-        // 🧭 Sin parcelas: mantener el mapa centrado en la ubicación inicial
         currentMap.setCenter([-86.85, 21.07]);
         currentMap.setZoom(12);
       }
