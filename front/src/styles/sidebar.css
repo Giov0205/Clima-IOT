@@ -1,0 +1,81 @@
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background-color: #0F172A;
+  color: #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.4s ease-out;
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.logo {
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  color: #22D3EE;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.06) translateY(-2px);
+}
+
+nav {
+  width: 100%;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+nav ul li {
+  padding: 14px 0;
+  text-align: center;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+nav ul li:hover,
+nav ul li.active {
+  background: linear-gradient(to right, #1e293b, #334155);
+  color: #38bdf8;
+}
+
+nav ul li.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #38bdf8;
+  border-radius: 0 4px 4px 0;
+}
+
+nav ul li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}

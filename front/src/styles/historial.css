@@ -1,0 +1,134 @@
+/* Panel principal */
+.historial-panel {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  max-width: 1300px;
+  margin: 2rem auto;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.historial-panel h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Header de filtros / botones */
+.historial-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.historial-panel select {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  font-size: 1rem;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.historial-panel button {
+  background: linear-gradient(to right, #0ea5e9, #3b82f6);
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+}
+
+.historial-panel button:hover {
+  background: linear-gradient(to right, #0284c7, #2563eb);
+  transform: translateY(-1px);
+}
+
+.mensaje {
+  text-align: center;
+  color: #0f766e;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.cantidad {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+
+/* Panel de gráficas individuales (si se usan en el futuro) */
+.graficas-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.graficas-panel > div {
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  min-height: 420px;
+  transition: box-shadow 0.3s ease;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.graficas-panel > div:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.graficas-panel h3 {
+  color: #1e293b;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.radar-chart {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.recharts-responsive-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 🎯 NUEVO: Estilo para la gráfica general */
+.grafica-general {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.grafica-general h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-align: center;
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+}

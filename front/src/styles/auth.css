@@ -1,0 +1,264 @@
+/* 🌑 Fondo general */
+body {
+  background-color: #0f172a;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* 🧱 Contenedor del formulario */
+.auth-container {
+  max-width: 500px;
+  width: 90%;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+  animation: fadeIn 0.5s ease-in-out;
+  transition: box-shadow 0.3s ease;
+}
+
+.auth-container:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* 🪴 Logo AgroSense */
+.logo-agrosense {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 0.25rem;
+  letter-spacing: 1px;
+  font-family: 'Segoe UI', 'Ubuntu', sans-serif;
+  transition: transform 0.3s ease;
+}
+
+.logo-agrosense:hover {
+  transform: scale(1.05);
+}
+
+/* 🧠 Eslogan */
+.login-slogan {
+  text-align: center;
+  font-style: italic;
+  font-weight: 500;
+  color: #4a7c59;
+  margin-top: 0.25rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: aparecerEslogan 0.8s ease-out forwards;
+}
+
+/* ✏️ Título del formulario */
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 🧾 Campos del formulario */
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-container input {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 1rem;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-container input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  outline: none;
+}
+
+/* 🔘 Botón de acción */
+.auth-container button {
+  background: linear-gradient(to right, #22d3ee, #3b82f6);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.auth-container button:hover {
+  background: linear-gradient(to right, #0ea5e9, #2563eb);
+  transform: translateY(-1px);
+}
+
+.auth-container button:active {
+  transform: scale(0.98);
+}
+
+/* 🔗 Link de registro / login */
+.auth-link {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.auth-link a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* ⚠️ Mensaje de error */
+.error-msg {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* 🧍‍♂️ Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecerEslogan {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.eliminadas-container {
+  max-width: 500px;
+  width: 90%;
+  margin: 5rem auto;
+  padding: 2.5rem;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+  animation: fadeIn 0.5s ease-in-out;
+  transition: box-shadow 0.3s ease;
+}
+
+.eliminadas-container:hover {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.eliminadas-container h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.eliminadas-container p {
+  text-align: center;
+  margin-bottom: 1.8rem;
+  color: #475569;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.eliminadas-container .eliminadas-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.eliminadas-container .eliminadas-list li {
+  background-color: #f1f5f9;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  color: #0f172a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eliminadas-container .eliminadas-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.eliminadas-container .eliminadas-list li span {
+  color: #dc2626; /* Rojo para indicar que está eliminada */
+  font-weight: 600;
+}
+
+/* 🗑 Botón en cada item */
+.eliminadas-container .eliminadas-list li button {
+  background-color: #22d3ee;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.eliminadas-container .eliminadas-list li button:hover {
+  background-color: #0ea5e9;
+}
+
+.eliminadas-container .eliminadas-list li button:active {
+  transform: scale(0.98);
+}
+.success-msg {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  border-radius: 8px;
+  border-left: 5px solid #10b981;
+  font-weight: 500;
+  animation: fadeIn 0.5s ease-in-out;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

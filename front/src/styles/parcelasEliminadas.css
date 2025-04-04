@@ -1,0 +1,119 @@
+.panel-eliminadas {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  max-width: 1200px; /* Aumentado */
+  margin: 2rem auto;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  width: 100%; /* Para que respete el ancho máximo */
+}
+
+.panel-eliminadas h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #0f172a;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.lista-eliminadas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Responsive 2x2 */
+  gap: 2rem;
+  width: 100%;
+}
+
+.tarjeta-eliminada {
+  background: linear-gradient(to bottom right, #e0f2fe, #f8fafc);
+  border-left: 5px solid #3b82f6;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta-eliminada:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12);
+}
+
+.tarjeta-eliminada h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e40af;
+  margin-bottom: 0.5rem;
+}
+
+.tarjeta-eliminada p {
+  font-size: 0.95rem;
+  color: #334155;
+  margin: 0.3rem 0;
+}
+
+.tarjeta-eliminada p span {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.mensaje-vacio {
+  text-align: center;
+  font-size: 1.05rem;
+  color: #64748b;
+  padding: 2rem 0;
+}
+.eslogan {
+  font-style: italic;
+  color: #6c757d;
+  margin-top: -10px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.detalle-linea {
+  font-size: 0.95rem;
+  color: #334155;
+  margin: 0.45rem 0;
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.5;
+  align-items: flex-start;
+}
+
+.detalle-linea span {
+  font-weight: 600;
+  color: #0f172a;
+  min-width: 140px;
+  display: inline-block;
+}
+
+.cabecera-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-sincronizar {
+  background: linear-gradient(to right, #00c6ff, #0072ff); /* degradado azul */
+  color: white;
+  font-weight: bold;
+  padding: 0.6em 1.2em;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3); /* sombra azul */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-sincronizar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 114, 255, 0.4);
+}
+
+.btn-sincronizar:disabled {
+  background: #9e9e9e;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+

@@ -1,0 +1,39 @@
+.header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 👈 ahora el ícono siempre se va a la derecha */
+  background-color: #1f2937;
+  color: #F9FAFB;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  margin-top: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid #374151;
+}
+
+.spacer {
+  flex-grow: 1; /* 👈 empuja el ícono a la derecha */
+}
+
+.user-icon {
+  background-color: #10B981;
+  color: white;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: bold;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  transition: transform 0.2s ease;
+  margin-right: 3.5rem; /* 👈 Esto le da espacio a la derecha */
+}
+
+.user-icon:hover {
+  transform: scale(1.05);
+}
