@@ -31,7 +31,7 @@ const Dashboard: React.FC = () => {
         <Header />
 
         <section className="main-content">
-          {/* Selector de pestañas con estilo de tarjetas */}
+         
           <div className="card-tabs">
             <button
               className={`card-tab ${vistaActiva === "mapa" ? "active" : ""}`}
@@ -53,7 +53,7 @@ const Dashboard: React.FC = () => {
             </button>
           </div>
 
-          {/* Contenido según la pestaña activa */}
+          
           {vistaActiva === "mapa" && (
             <div className="dashboard-layout">
               <div className="map-section">
