@@ -83,7 +83,7 @@ const HistorialClima: React.FC = () => {
       {mensaje && <p className="mensaje">{mensaje}</p>}
 
       <div className="grafica-general">
-        {/* 📊 SENSOR GENERAL COMPLETO */}
+       
         <h3>📊 SENSOR GENERAL COMPLETO</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={primeros10}>
@@ -107,7 +107,7 @@ const HistorialClima: React.FC = () => {
           </BarChart>
         </ResponsiveContainer>
 
-        {/* 🌡️ TEMPERATURA LINEAL */}
+       
         <h3>🌡️ TEMPERATURA GENERAL (Línea)</h3>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={primeros10}>
@@ -127,7 +127,7 @@ const HistorialClima: React.FC = () => {
           </LineChart>
         </ResponsiveContainer>
 
-        {/* 📊 LLUVIA VS SOL (Primeros 10 registros) */}
+        
         <h3>📊 LLUVIA VS SOL</h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={datosBarraLluviaSol}>
