@@ -1,11 +1,11 @@
 .map-container {
-  height: 500px; /* ✅ Altura fija para evitar que se vea chiquito */
+  height: 500px; 
   width: 100%;
   border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   position: relative;
-  background-color: #e2e8f0; /* ✅ Fondo gris claro si no carga el mapa */
+  background-color: #e2e8f0; 
 }
 
 .mapboxgl-popup {
