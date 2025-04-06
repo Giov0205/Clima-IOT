@@ -95,7 +95,7 @@ export class ParcelaController {
           where: {
             id: { [Op.notIn]: idsDesdeApi },
           },
-          individualHooks: true, // Esto actualiza correctamente updatedAt
+          individualHooks: true,
         }
       );
 
