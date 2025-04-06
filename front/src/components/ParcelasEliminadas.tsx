@@ -33,7 +33,7 @@ const ParcelasEliminadas: React.FC = () => {
     setCargando(true);
     try {
       await axios.post("http://localhost:4000/parcel/sync");
-      await fetchEliminadas(); // Refrescar después de sincronizar
+      await fetchEliminadas(); 
     } catch (error) {
       console.error("Error al sincronizar parcelas", error);
     } finally {
