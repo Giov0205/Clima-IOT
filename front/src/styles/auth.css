@@ -1,4 +1,4 @@
-/* 🌑 Fondo general */
+
 body {
   background-color: #0f172a;
   margin: 0;
@@ -10,7 +10,7 @@ body {
   height: 100vh;
 }
 
-/* 🧱 Contenedor del formulario */
+
 .auth-container {
   max-width: 500px;
   width: 90%;
@@ -28,7 +28,7 @@ body {
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
 }
 
-/* 🪴 Logo AgroSense */
+
 .logo-agrosense {
   font-size: 2.2rem;
   font-weight: 700;
@@ -44,7 +44,7 @@ body {
   transform: scale(1.05);
 }
 
-/* 🧠 Eslogan */
+
 .login-slogan {
   text-align: center;
   font-style: italic;
@@ -58,7 +58,7 @@ body {
   animation: aparecerEslogan 0.8s ease-out forwards;
 }
 
-/* ✏️ Título del formulario */
+
 .auth-container h2 {
   text-align: center;
   margin-bottom: 1.8rem;
@@ -69,7 +69,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* 🧾 Campos del formulario */
+
 .auth-container form {
   display: flex;
   flex-direction: column;
@@ -92,7 +92,7 @@ body {
   outline: none;
 }
 
-/* 🔘 Botón de acción */
+
 .auth-container button {
   background: linear-gradient(to right, #22d3ee, #3b82f6);
   border: none;
@@ -114,7 +114,7 @@ body {
   transform: scale(0.98);
 }
 
-/* 🔗 Link de registro / login */
+
 .auth-link {
   margin-top: 1rem;
   text-align: center;
@@ -132,7 +132,7 @@ body {
   text-decoration: underline;
 }
 
-/* ⚠️ Mensaje de error */
+
 .error-msg {
   color: #dc2626;
   text-align: center;
@@ -140,7 +140,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* 🧍‍♂️ Animaciones */
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -216,11 +216,11 @@ body {
 }
 
 .eliminadas-container .eliminadas-list li span {
-  color: #dc2626; /* Rojo para indicar que está eliminada */
+  color: #dc2626; 
   font-weight: 600;
 }
 
-/* 🗑 Botón en cada item */
+
 .eliminadas-container .eliminadas-list li button {
   background-color: #22d3ee;
   border: none;
