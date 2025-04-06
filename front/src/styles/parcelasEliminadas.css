@@ -2,11 +2,11 @@
   background-color: #ffffff;
   border-radius: 16px;
   padding: 2rem 2.5rem;
-  max-width: 1200px; /* Aumentado */
+  max-width: 1200px;
   margin: 2rem auto;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  width: 100%; /* Para que respete el ancho máximo */
+  width: 100%; 
 }
 
 .panel-eliminadas h2 {
@@ -19,7 +19,7 @@
 
 .lista-eliminadas {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); /* Responsive 2x2 */
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
   gap: 2rem;
   width: 100%;
 }
@@ -94,7 +94,7 @@
 }
 
 .btn-sincronizar {
-  background: linear-gradient(to right, #00c6ff, #0072ff); /* degradado azul */
+  background: linear-gradient(to right, #00c6ff, #0072ff); 
   color: white;
   font-weight: bold;
   padding: 0.6em 1.2em;
@@ -102,7 +102,7 @@
   border-radius: 10px;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3); /* sombra azul */
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3); 
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
