@@ -47,7 +47,7 @@ const Map: React.FC = () => {
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: "mapbox://styles/mapbox/streets-v12",
-        center: [-86.85, 21.07], // Centro por defecto
+        center: [-86.85, 21.07], 
         zoom: 12,
       });
 
@@ -69,7 +69,7 @@ const Map: React.FC = () => {
         return;
       }
 
-      // Ordenar las parcelas por nombre de cultivo (puedes ajustar el criterio de ordenación)
+      
       const parcelasOrdenadas = [...parcelas].sort((a, b) => {
         if (a.tipo_cultivo < b.tipo_cultivo) return -1;
         if (a.tipo_cultivo > b.tipo_cultivo) return 1;
