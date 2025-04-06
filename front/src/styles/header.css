@@ -5,7 +5,7 @@
   z-index: 100;
   display: flex;
   align-items: center;
-  justify-content: space-between; /* 👈 ahora el ícono siempre se va a la derecha */
+  justify-content: space-between; 
   background-color: #1f2937;
   color: #F9FAFB;
   padding: 1rem 2rem;
@@ -16,7 +16,7 @@
 }
 
 .spacer {
-  flex-grow: 1; /* 👈 empuja el ícono a la derecha */
+  flex-grow: 1; 
 }
 
 .user-icon {
@@ -31,7 +31,7 @@
   font-weight: bold;
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
   transition: transform 0.2s ease;
-  margin-right: 3.5rem; /* 👈 Esto le da espacio a la derecha */
+  margin-right: 3.5rem; 
 }
 
 .user-icon:hover {
