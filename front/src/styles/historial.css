@@ -1,4 +1,4 @@
-/* Panel principal */
+
 .historial-panel {
   background-color: #ffffff;
   border-radius: 16px;
@@ -17,7 +17,7 @@
   text-align: center;
 }
 
-/* Header de filtros / botones */
+
 .historial-header {
   display: flex;
   flex-wrap: wrap;
@@ -68,7 +68,7 @@
   margin-bottom: 1.5rem;
 }
 
-/* Panel de gráficas individuales (si se usan en el futuro) */
+
 .graficas-panel {
   display: flex;
   flex-direction: column;
@@ -111,7 +111,7 @@
   height: 100% !important;
 }
 
-/* 🎯 NUEVO: Estilo para la gráfica general */
+
 .grafica-general {
   background: #f8fafc;
   border-radius: 12px;
