@@ -31,7 +31,7 @@ const Register: React.FC = () => {
       setSuccess(true);
       setError("");
 
-      // Redirigir al login después de mostrar mensaje de éxito
+      
       setTimeout(() => {
         navigate("/login");
       }, 3000);
