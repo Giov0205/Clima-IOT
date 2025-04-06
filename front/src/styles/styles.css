@@ -1,4 +1,4 @@
-/* ==== Scroll Moderno ==== */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -13,7 +13,7 @@
   background-color: #94a3b8;
 }
 
-/* ==== Reset Básico ==== */
+
 html, body {
   margin: 0;
   padding: 0;
@@ -21,7 +21,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* ==== Layout Principal ==== */
+
 .dashboard-container {
   display: flex;
   height: 100vh;
@@ -42,14 +42,14 @@ html, body {
   box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* ==== Header fijo arriba ==== */
+
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-/* ==== Contenido scrollable ==== */
+
 .main-content {
   flex-grow: 1;
   overflow-y: auto;
@@ -57,10 +57,10 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 0; /* 🔥 para que flexbox respete el tamaño del contenedor */
+  min-height: 0; 
 }
 
-/* Scroll dentro de main-content */
+
 .main-content::-webkit-scrollbar {
   width: 8px;
 }
@@ -69,7 +69,7 @@ html, body {
   border-radius: 4px;
 }
 
-/* ==== Layout del Dashboard ==== */
+
 .dashboard-layout {
   display: flex;
   flex-wrap: wrap;
@@ -94,7 +94,7 @@ html, body {
   flex-direction: column;
 }
 
-/* ==== Botones superiores ==== */
+
 .toggle-view-btn {
   padding: 0.6rem 1.2rem;
   font-size: 0.9rem;
@@ -124,13 +124,13 @@ html, body {
   gap: 1rem;
 }
 
-/* ==== Vista Historial/Eliminadas ==== */
+
 .historial-wrapper {
   width: 100%;
   display: flex;
   justify-content: center;
 }
-/* ==== Pestañas tipo tarjeta ==== */
+
 .card-tabs {
   display: flex;
   gap: 1rem;
