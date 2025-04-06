@@ -6,7 +6,7 @@ import { handleInputErrors } from "../middleware/validation";
 
 const router = Router();
 
-// ✅ Crear manualmente una medición general
+
 router.post(
   "/",
   authenticate,
@@ -18,13 +18,12 @@ router.post(
   SensorController.crear
 );
 
-// ✅ Obtener todas las mediciones generales
+
 router.get("/", SensorController.todos);
 
-// ✅ Obtener la última medición general
 router.get("/ultimo", SensorController.ultimo);
 
-// ✅ Sincronizar datos desde la API externa
+
 router.post("/sync", SensorController.syncDesdeApi);
 
 export default router;
