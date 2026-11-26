@@ -1,135 +1,142 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-import axios from "axios";
-import "../styles/map.css";
+import { PiMapPin } from "react-icons/pi";
+import { formatoFecha, formatoValor, type Parcela } from "../lib/agro";
 
-mapboxgl.accessToken =
-  "pk.eyJ1IjoiZ2lvdi0yNCIsImEiOiJjbThlamE0dWswMjUxMmpxNmppa2Nhcjh6In0.KbvTFW3PIMGhlBXTjJvqjg";
+// El token de Mapbox vive en front/.env (VITE_MAPBOX_TOKEN), no en el código
+mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_TOKEN ?? "";
 
-const Map: React.FC = () => {
-  const mapContainer = useRef<HTMLDivElement | null>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
-  const markers = useRef<mapboxgl.Marker[]>([]);
-  const [parcelas, setParcelas] = useState<any[]>([]);
+const CENTRO: [number, number] = [-86.85, 21.07];
 
-  const formatearFecha = (fecha: string) => {
-    const d = new Date(fecha);
-    const dia = d.getDate().toString().padStart(2, "0");
-    const mes = (d.getMonth() + 1).toString().padStart(2, "0");
-    const anio = d.getFullYear();
-    let horas = d.getHours();
-    const minutos = d.getMinutes().toString().padStart(2, "0");
-    const ampm = horas >= 12 ? "PM" : "AM";
-    horas = horas % 12 || 12;
-    const horaFormateada = `${horas.toString().padStart(2, "0")}:${minutos} ${ampm}`;
-    return `${dia}/${mes}/${anio} ${horaFormateada}`;
-  };
+// Los textos vienen de la API: se escapan antes de meterlos al HTML de la ficha
+const esc = (t: unknown) =>
+  String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+const fichaHTML = (p: Parcela) => `
+  <div class="parcel-pop">
+    <div class="parcel-pop__name">${esc(p.nombre)}</div>
+    <div class="parcel-pop__crop">${esc(p.tipo_cultivo)}</div>
+    <dl class="parcel-pop__info">
+      <dt>Responsable</dt><dd>${esc(p.responsable)}</dd>
+      <dt>Zona</dt><dd>${esc(p.ubicacion)}</dd>
+      <dt>Último riego</dt><dd>${esc(formatoFecha(p.ultimo_riego))}</dd>
+    </dl>
+    <div class="parcel-pop__readings">
+      <span class="r-temp"><b>${esc(formatoValor(p.sensor?.temperatura, "temperatura"))}</b>Temp.</span>
+      <span class="r-hum"><b>${esc(formatoValor(p.sensor?.humedad, "humedad"))}</b>Humedad</span>
+      <span class="r-rain"><b>${esc(formatoValor(p.sensor?.lluvia, "lluvia"))}</b>Lluvia</span>
+      <span class="r-sun"><b>${esc(formatoValor(p.sensor?.sol, "sol", false))}</b>Sol W/m²</span>
+    </div>
+  </div>`;
+
+interface MapProps {
+  parcelas: Parcela[];
+  seleccion?: number | null;
+  onSeleccion?: (id: number) => void;
+  alto?: number | string;
+  mostrarConteo?: boolean;
+}
+
+const Map: React.FC<MapProps> = ({ parcelas, seleccion = null, onSeleccion, alto = 520, mostrarConteo = true }) => {
+  const contenedor = useRef<HTMLDivElement | null>(null);
+  const mapa = useRef<mapboxgl.Map | null>(null);
+  const marcadores = useRef(new globalThis.Map<number, mapboxgl.Marker>());
+  const listo = useRef(false);
+  const pendiente = useRef<(() => void) | null>(null);
+  const alSeleccionar = useRef(onSeleccion);
+  alSeleccionar.current = onSeleccion;
+
+  // Crea el mapa una sola vez
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+    if (!contenedor.current || mapa.current) return;
+    const m = new mapboxgl.Map({
+      container: contenedor.current,
+      style: "mapbox://styles/mapbox/satellite-streets-v12",
+      center: CENTRO,
+      zoom: 12,
+      attributionControl: true,
+    });
+    m.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "bottom-right");
+    m.on("load", () => {
+      listo.current = true;
+      m.resize();
+      pendiente.current?.();
+      pendiente.current = null;
+    });
+    mapa.current = m;
 
-    axios
-      .get("http://moriahmkt.com/iotapp/updated/")
-      .then((res) => {
-        setParcelas(res.data?.parcelas || []);
-      })
-      .catch((err) => {
-        console.error("❌ Error al obtener parcelas:", err);
-      });
-  }, []);
-
-  useEffect(() => {
-    if (!mapContainer.current) return;
-
-    if (!map.current) {
-      map.current = new mapboxgl.Map({
-        container: mapContainer.current,
-        style: "mapbox://styles/mapbox/streets-v12",
-        center: [-86.85, 21.07], 
-        zoom: 12,
-      });
-
-      map.current.on("load", () => {
-        map.current?.resize();
-        addMarkers();
-      });
-    } else {
-      markers.current.forEach((m) => m.remove());
-      markers.current = [];
-      addMarkers();
-    }
-
-    function addMarkers() {
-      const currentMap = map.current!;
-      const bounds = new mapboxgl.LngLatBounds();
-
-      if (parcelas.length === 0) {
-        return;
-      }
-
-      
-      const parcelasOrdenadas = [...parcelas].sort((a, b) => {
-        if (a.tipo_cultivo < b.tipo_cultivo) return -1;
-        if (a.tipo_cultivo > b.tipo_cultivo) return 1;
-        return 0;
-      });
-
-      parcelasOrdenadas.forEach((parcela) => {
-        const { longitud, latitud } = parcela;
-
-        if (
-          typeof longitud !== "number" ||
-          typeof latitud !== "number" ||
-          isNaN(longitud) ||
-          isNaN(latitud)
-        ) {
-          console.warn("⚠️ Coordenadas inválidas:", parcela);
-          return;
-        }
-
-        const coords: [number, number] = [longitud, latitud];
-
-        const marker = new mapboxgl.Marker()
-          .setLngLat(coords)
-          .setPopup(
-            new mapboxgl.Popup().setHTML(`
-              <div style="text-align: center;">
-                <strong>${parcela.nombre}</strong><br/>
-                <em>Cultivo: ${parcela.tipo_cultivo}</em><br/>
-                Responsable: ${parcela.responsable}<br/>
-                Zona: ${parcela.ubicacion}<br/>
-                <small>Último Riego: ${formatearFecha(parcela.ultimo_riego)}</small><br/>
-                <strong>Sensor:</strong><br/>
-                🌡️ ${parcela.sensor?.temperatura}°C, 
-                💧 ${parcela.sensor?.humedad}%, 
-                🌧️ ${parcela.sensor?.lluvia}mm,
-                ☀️ ${parcela.sensor?.sol}<br/>
-              </div>
-            `)
-          )
-          .addTo(currentMap);
-
-        markers.current.push(marker);
-        bounds.extend(coords);
-      });
-
-      if (!bounds.isEmpty()) {
-        currentMap.fitBounds(bounds, { padding: 80, duration: 1000 });
-      } else {
-        currentMap.setCenter([-86.85, 21.07]);
-        currentMap.setZoom(12);
-      }
-    }
+    // El contenedor cambia de tamaño con el menú y el modo responsive
+    const observador = new ResizeObserver(() => m.resize());
+    observador.observe(contenedor.current);
 
     return () => {
-      markers.current.forEach((m) => m.remove());
-      markers.current = [];
+      observador.disconnect();
+      m.remove();
+      mapa.current = null;
+      listo.current = false;
     };
+  }, []);
+
+  // Pinta los marcadores cada vez que cambian las parcelas
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m) return;
+
+    const pintar = () => {
+      marcadores.current.forEach((mk) => mk.remove());
+      marcadores.current.clear();
+      const limites = new mapboxgl.LngLatBounds();
+
+      parcelas.forEach((p) => {
+        if (!Number.isFinite(p.longitud) || !Number.isFinite(p.latitud)) return;
+        const coords: [number, number] = [p.longitud, p.latitud];
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "pin-parcela";
+        el.setAttribute("aria-label", `Parcela ${p.nombre}`);
+        el.addEventListener("click", () => alSeleccionar.current?.(p.id));
+
+        const mk = new mapboxgl.Marker({ element: el, anchor: "bottom" })
+          .setLngLat(coords)
+          .setPopup(new mapboxgl.Popup({ offset: 28, maxWidth: "290px" }).setHTML(fichaHTML(p)))
+          .addTo(m);
+        marcadores.current.set(p.id, mk);
+        limites.extend(coords);
+      });
+
+      if (!limites.isEmpty()) m.fitBounds(limites, { padding: 70, duration: 900, maxZoom: 15 });
+    };
+
+    if (listo.current) pintar();
+    else pendiente.current = pintar;
   }, [parcelas]);
 
-  return <div ref={mapContainer} className="map-container" />;
+  // Vuela a la parcela elegida desde la lista
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || seleccion === null) return;
+    const mk = marcadores.current.get(seleccion);
+    if (!mk) return;
+    marcadores.current.forEach((otro, id) => {
+      otro.getElement().classList.toggle("activo", id === seleccion);
+      if (id !== seleccion && otro.getPopup()?.isOpen()) otro.togglePopup();
+    });
+    m.flyTo({ center: mk.getLngLat(), zoom: Math.max(m.getZoom(), 15), duration: 900 });
+    if (!mk.getPopup()?.isOpen()) mk.togglePopup();
+  }, [seleccion, parcelas]);
+
+  return (
+    <div className="map-frame">
+      <div ref={contenedor} className="map-container" style={{ height: alto }} />
+      {mostrarConteo && (
+        <div className="map-badge">
+          <PiMapPin aria-hidden="true" />
+          {parcelas.length} {parcelas.length === 1 ? "parcela" : "parcelas"}
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default Map;

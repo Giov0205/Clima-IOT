@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import {
+  PiShieldCheck,
+  PiPawPrint,
+  PiCheckCircleFill,
+  PiWarningCircleFill,
+} from "react-icons/pi";
+import AuthShell from "../components/AuthShell";
 import "../styles/auth.css";
 
 const PreguntaSeguridad: React.FC = () => {
@@ -46,29 +53,40 @@ const PreguntaSeguridad: React.FC = () => {
   };
 
   return (
-    <div className="auth-container">
-      <div style={{ textAlign: "center", fontSize: "2rem" }}>🌱</div>
-      <h2>Pregunta de Seguridad</h2>
+    <AuthShell
+      title="Pregunta de seguridad"
+      subtitle="Confirma tu identidad para entrar al panel."
+      icon={<PiShieldCheck aria-hidden="true" />}
+    >
       <form onSubmit={handleSubmit}>
-        <p>¿Cuál es tu animal favorito?</p>
-        <input
-          type="text"
-          placeholder="Tu respuesta"
-          value={respuestaSeguridad}
-          onChange={(e) => setRespuestaSeguridad(e.target.value)}
-          required
-        />
-        <button type="submit">Verificar Respuesta</button>
+        <label className="field">
+          <span className="field-label">¿Cuál es tu animal favorito?</span>
+          <span className="field-control">
+            <PiPawPrint aria-hidden="true" />
+            <input
+              type="text"
+              placeholder="Tu respuesta"
+              value={respuestaSeguridad}
+              onChange={(e) => setRespuestaSeguridad(e.target.value)}
+              required
+            />
+          </span>
+        </label>
+        <button type="submit">Verificar respuesta</button>
       </form>
 
-      {error && <p className="error-msg">{error}</p>}
+      {error && (
+        <p className="error-msg">
+          <PiWarningCircleFill aria-hidden="true" /> {error}
+        </p>
+      )}
 
       {success && (
         <div className="success-msg">
-          ✅ ¡Bienvenido!
+          <PiCheckCircleFill aria-hidden="true" /> ¡Bienvenido!
         </div>
       )}
-    </div>
+    </AuthShell>
   );
 };
 

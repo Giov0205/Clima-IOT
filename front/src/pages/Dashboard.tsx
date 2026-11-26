@@ -1,16 +1,73 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import Sidebar from "../components/Sidebar";
-import Header from "../components/Header";
-import Map from "../components/Map";
-import WeatherPanel from "../components/WeatherPanel";
-import HistorialClima from "../components/HistorialClima";
-import ParcelasEliminadas from "../components/ParcelasEliminadas";
-import "../styles/styles.css";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import Sidebar, { MODULOS } from "../components/layout/Sidebar";
+import Topbar from "../components/layout/Topbar";
+import { ThemeProvider } from "../context/ThemeContext";
+import { DataProvider, useCampo } from "../context/DataContext";
+import Resumen from "../modules/Resumen";
+import Mapa from "../modules/Mapa";
+import Parcelas from "../modules/Parcelas";
+import Historial from "../modules/Historial";
+import Alertas from "../modules/Alertas";
+import Archivo from "../modules/Archivo";
+import Ajustes from "../modules/Ajustes";
+import { PiWarningCircleFill } from "react-icons/pi";
+import "../styles/dashboard.css";
+
+const Avisos: React.FC = () => {
+  const { errorCampo, errorLocal } = useCampo();
+  if (!errorCampo && !errorLocal) return null;
+  return (
+    <div className="avisos-globales">
+      {[errorCampo, errorLocal].filter(Boolean).map((e) => (
+        <p key={e} className="aviso aviso-error" role="alert">
+          <PiWarningCircleFill aria-hidden="true" /> {e}
+        </p>
+      ))}
+    </div>
+  );
+};
+
+const Marco: React.FC = () => {
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const { pathname } = useLocation();
+
+  const actual =
+    [...MODULOS].sort((a, b) => b.ruta.length - a.ruta.length).find((m) => pathname.startsWith(m.ruta)) ?? MODULOS[0];
+
+  // Título de la pestaña del navegador según el módulo
+  useEffect(() => {
+    document.title = `${actual.nombre} · AgroSense`;
+  }, [actual.nombre]);
+
+  return (
+    <div className="app">
+      <Sidebar abierto={menuAbierto} onCerrar={() => setMenuAbierto(false)} />
+      <div className="app-main">
+        <Topbar titulo={actual.nombre} onMenu={() => setMenuAbierto(true)} />
+        <main className="app-contenido" id="contenido">
+          <Avisos />
+          {/* La key reinicia la animación de entrada al cambiar de módulo */}
+          <div className="vista" key={actual.ruta}>
+            <Routes>
+              <Route index element={<Resumen />} />
+              <Route path="mapa" element={<Mapa />} />
+              <Route path="parcelas" element={<Parcelas />} />
+              <Route path="historial" element={<Historial />} />
+              <Route path="alertas" element={<Alertas />} />
+              <Route path="archivo" element={<Archivo />} />
+              <Route path="ajustes" element={<Ajustes />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Routes>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+};
 
 const Dashboard: React.FC = () => {
   const [validando, setValidando] = useState(true);
-  const [vistaActiva, setVistaActiva] = useState<"mapa" | "historial" | "eliminadas">("mapa");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,60 +82,11 @@ const Dashboard: React.FC = () => {
   if (validando) return null;
 
   return (
-    <div className="dashboard-container">
-      <Sidebar />
-      <main className="content">
-        <Header />
-
-        <section className="main-content">
-         
-          <div className="card-tabs">
-            <button
-              className={`card-tab ${vistaActiva === "mapa" ? "active" : ""}`}
-              onClick={() => setVistaActiva("mapa")}
-            >
-              🗺️ Mapa
-            </button>
-            <button
-              className={`card-tab ${vistaActiva === "historial" ? "active" : ""}`}
-              onClick={() => setVistaActiva("historial")}
-            >
-              📊 Historial
-            </button>
-            <button
-              className={`card-tab ${vistaActiva === "eliminadas" ? "active" : ""}`}
-              onClick={() => setVistaActiva("eliminadas")}
-            >
-              🗂️ Eliminadas
-            </button>
-          </div>
-
-          
-          {vistaActiva === "mapa" && (
-            <div className="dashboard-layout">
-              <div className="map-section">
-                <Map />
-              </div>
-              <div className="weather-section">
-                <WeatherPanel />
-              </div>
-            </div>
-          )}
-
-          {vistaActiva === "historial" && (
-            <div className="historial-wrapper">
-              <HistorialClima />
-            </div>
-          )}
-
-          {vistaActiva === "eliminadas" && (
-            <div className="historial-wrapper">
-              <ParcelasEliminadas />
-            </div>
-          )}
-        </section>
-      </main>
-    </div>
+    <ThemeProvider>
+      <DataProvider>
+        <Marco />
+      </DataProvider>
+    </ThemeProvider>
   );
 };
 

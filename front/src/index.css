@@ -1,7 +1,226 @@
+/* ===== AgroSense · sistema de diseño =====
+   Basado en el diseño "Dabang" (Figma): fondo claro casi blanco, tarjetas blancas con sombra suave,
+   índigo como color principal y un tono pastel para cada sensor.
+   Tipografía: Poppins. */
+:root {
+  /* núcleo */
+  --color-primary: #5d5fef;        /* índigo */
+  --color-primary-strong: #4446d6;
+  --color-on-primary: #ffffff;
+  --color-accent: #5d5fef;
+  --color-accent-strong: #4446d6;
+  --color-on-accent: #ffffff;
+  --color-background: #f5f6fa;
+  --color-foreground: #151d48;     /* azul tinta */
+  --color-card: #ffffff;
+  --color-muted: #f5f6fa;
+  --color-muted-foreground: #737791;
+  --color-border: #edeff5;
+  --color-destructive: #e5484d;
+  --color-ring: #5d5fef;
+
+  /* superficie oscura (escena del acceso) */
+  --color-forest: #0e1230;
+  --color-forest-2: #151a45;
+  --color-sprout: #b4b5ff;         /* lila claro sobre fondo oscuro */
+
+  /* sensores: color fuerte para íconos y líneas, pastel para el fondo de su tarjeta */
+  --temp: #f0507a;   /* rosa */
+  --hum: #9b5cf6;    /* lila */
+  --rain: #0b8cf0;   /* azul cielo */
+  --sun: #f5822e;    /* durazno */
+
+  /* alias usados por los estilos de componentes */
+  --ink: var(--color-foreground);
+  --ink-soft: var(--color-muted-foreground);
+  --ground: var(--color-background);
+  --panel: var(--color-card);
+  --line: var(--color-border);
+  --leaf: var(--color-primary);
+  --leaf-deep: var(--color-primary-strong);
+  --sprout: var(--color-sprout);
+  --danger: var(--color-destructive);
+
+  /* tipografía */
+  --font-display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Poppins", "Segoe UI", system-ui, sans-serif;
+
+  /* forma y profundidad (orgánico: radios amplios, sombras naturales) */
+  --r-xl: 24px;
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --shadow-sm: 0 4px 24px rgba(21, 29, 72, 0.05);
+  --shadow-md: 0 4px 24px rgba(21, 29, 72, 0.06), 0 1px 2px rgba(21, 29, 72, 0.04);
+  --shadow-lg: 0 30px 70px -24px rgba(14, 18, 48, 0.45);
+
+  /* movimiento */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 250ms;
+
+  /* área táctil mínima */
+  --tap: 44px;
+
+  /* escena oscura del acceso (login, registro, pregunta de seguridad) */
+  --night-field: #0e1230;            /* azul noche, fondo de la escena */
+  --glass-bg: rgba(16, 20, 56, 0.62); /* vidrio esmerilado con tinte de hoja */
+  --glass-border: rgba(222, 223, 255, 0.16);
+  --glass-highlight: rgba(222, 223, 255, 0.08);
+  --glass-blur: 18px;
+  --on-dark: #f1f1ff;
+  --on-dark-muted: #b0b3d6;
+  --input-dark: rgba(241, 241, 255, 0.06);
+  --input-dark-border: rgba(241, 241, 255, 0.18);
+  --harvest: #6d6ff5;                /* índigo para el botón principal */
+  --harvest-strong: #8486ff;
+  --on-harvest: #ffffff;
+  --danger-on-dark: #fca5a5;
+  --danger-bg-dark: rgba(220, 38, 38, 0.16);
+  --success-bg-dark: rgba(180, 181, 255, 0.14);
+
+  color-scheme: light;
+
+  /* ===== Tema del dashboard (claro) =====
+     Nombres semánticos: los componentes solo usan estos, nunca hex sueltos. */
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8f9fc;
+  --surface-hover: #f1f2f8;
+  --border: #edeff5;
+  --border-strong: #dcdfea;
+  --text: #151d48;
+  --text-muted: #737791;
+  --primary: #5d5fef;
+  --primary-hover: #4446d6;
+  --primary-soft: #eeeefe;
+  --on-primary: #ffffff;
+  --action: #5d5fef;            /* acción principal */
+  --action-hover: #4446d6;
+  --on-action: #ffffff;
+  --success: #0f9f5a;
+  --success-soft: #dcfce7;
+  --warning: #c26a00;
+  --warning-soft: #fff4de;
+  --danger: #e5484d;
+  --danger-soft: #ffe2e5;
+  --temp-soft: #ffe2e5;
+  --hum-soft: #f3e8ff;
+  --rain-soft: #e2f1ff;
+  --sun-soft: #fff4de;
+  --chart-grid: #eff1f6;
+  --sidebar-bg: #ffffff;
+  --sidebar-bg-2: #ffffff;
+  --sidebar-text: #737791;
+  --sidebar-active: #5d5fef;
+  --overlay: rgba(14, 18, 48, 0.45);
+
+  /* escala de espaciado (4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* escala tipográfica */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --z-drawer: 60;
+  --z-sidebar: 70;
+  --sidebar-w: 256px;
+}
+
+/* ===== Tema del dashboard (oscuro): azul noche ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1029;
+  --surface: #151a3b;
+  --surface-2: #1b2147;
+  --surface-hover: #212852;
+  --border: #252c58;
+  --border-strong: #343c6e;
+  --text: #eef0ff;
+  --text-muted: #a0a5cc;
+  --primary: #8486ff;
+  --primary-hover: #a3a4ff;
+  --primary-soft: rgba(132, 134, 255, 0.16);
+  --on-primary: #0c1029;
+  --action: #8486ff;
+  --action-hover: #a3a4ff;
+  --on-action: #0c1029;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.15);
+  --temp: #fb7196;
+  --hum: #b48cff;
+  --rain: #4cb1ff;
+  --sun: #ffa35c;
+  --temp-soft: rgba(251, 113, 150, 0.14);
+  --hum-soft: rgba(180, 140, 255, 0.14);
+  --rain-soft: rgba(76, 177, 255, 0.14);
+  --sun-soft: rgba(255, 163, 92, 0.14);
+  --chart-grid: #222a52;
+  --sidebar-bg: #11163a;
+  --sidebar-bg-2: #11163a;
+  --sidebar-text: #a0a5cc;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 24px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
 html, body {
   margin: 0;
   padding: 0;
   width: 100%;
   height: 100%;
   overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--color-forest);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+button, [role="tab"], a {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { PiPlantFill, PiSquaresFour, PiSignOut } from "react-icons/pi";
 import "../styles/sidebar.css";
 
 const Sidebar: React.FC = () => {
@@ -12,12 +13,17 @@ const Sidebar: React.FC = () => {
 
   return (
     <aside className="sidebar">
-      <div className="logo">🌱AgroSense</div>
+      <div className="logo">
+        <PiPlantFill aria-hidden="true" />
+        AgroSense
+      </div>
       <nav>
         <ul>
-          <li>Dashboard</li>
+          <li className="active">
+            <PiSquaresFour aria-hidden="true" /> Dashboard
+          </li>
           <li style={{ cursor: "pointer" }} onClick={handleLogout}>
-            Salir
+            <PiSignOut aria-hidden="true" /> Salir
           </li>
         </ul>
       </nav>

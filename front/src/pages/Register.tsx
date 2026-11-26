@@ -1,6 +1,15 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import {
+  PiIdentificationCard,
+  PiEnvelopeSimple,
+  PiLockSimple,
+  PiPawPrint,
+  PiCheckCircleFill,
+  PiWarningCircleFill,
+} from "react-icons/pi";
+import AuthShell from "../components/AuthShell";
 import "../styles/auth.css";
 
 const Register: React.FC = () => {
@@ -31,7 +40,7 @@ const Register: React.FC = () => {
       setSuccess(true);
       setError("");
 
-      
+
       setTimeout(() => {
         navigate("/login");
       }, 3000);
@@ -41,60 +50,84 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="auth-container">
-      <h1 className="logo-agrosense">🌱AgroSense</h1>
-      <p className="login-slogan">Cultiva con datos, decide con certeza.</p>
-      <h2>Crear Cuenta</h2>
-
+    <AuthShell title="Crear cuenta" subtitle="Registra tu acceso al monitoreo de parcelas.">
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Nombre completo"
-          value={nombre}
-          onChange={(e) => setNombre(e.target.value)}
-          required
-        />
+        <label className="field">
+          <span className="field-label">Nombre completo</span>
+          <span className="field-control">
+            <PiIdentificationCard aria-hidden="true" />
+            <input
+              type="text"
+              placeholder="Nombre completo"
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
+              required
+            />
+          </span>
+        </label>
 
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+        <label className="field">
+          <span className="field-label">Correo electrónico</span>
+          <span className="field-control">
+            <PiEnvelopeSimple aria-hidden="true" />
+            <input
+              type="email"
+              placeholder="Correo electrónico"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </span>
+        </label>
 
-        <input
-          type="password"
-          placeholder="Contraseña (mín. 8 caracteres)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          minLength={8}
-        />
+        <label className="field">
+          <span className="field-label">Contraseña</span>
+          <span className="field-control">
+            <PiLockSimple aria-hidden="true" />
+            <input
+              type="password"
+              placeholder="Contraseña (mín. 8 caracteres)"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              minLength={8}
+            />
+          </span>
+        </label>
 
-        <input
-          type="text"
-          placeholder="¿Cuál es tu animal favorito?"
-          value={respuestaSeguridad}
-          onChange={(e) => setRespuestaSeguridad(e.target.value)}
-          required
-        />
+        <label className="field">
+          <span className="field-label">Pregunta de seguridad: ¿cuál es tu animal favorito?</span>
+          <span className="field-control">
+            <PiPawPrint aria-hidden="true" />
+            <input
+              type="text"
+              placeholder="¿Cuál es tu animal favorito?"
+              value={respuestaSeguridad}
+              onChange={(e) => setRespuestaSeguridad(e.target.value)}
+              required
+            />
+          </span>
+        </label>
 
         <button type="submit">Registrarse</button>
       </form>
 
-      {error && <p className="error-msg">{error}</p>}
+      {error && (
+        <p className="error-msg">
+          <PiWarningCircleFill aria-hidden="true" /> {error}
+        </p>
+      )}
 
       {success && (
         <div className="success-msg">
-          ✅ ¡Cuenta creada con éxito!
+          <PiCheckCircleFill aria-hidden="true" /> ¡Cuenta creada con éxito!
         </div>
       )}
 
       <p className="auth-link">
         ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
       </p>
-    </div>
+    </AuthShell>
   );
 };
 

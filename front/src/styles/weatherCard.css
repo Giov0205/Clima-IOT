@@ -1,59 +1,121 @@
+/* Tarjeta de lectura: la "pantalla" de un sensor de campo */
 .weather-card {
-  padding: 1.5rem;
-  border-radius: 1rem;
-  color: #fff;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: fadeInUp 0.6s ease-out forwards;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  --accent: var(--leaf);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon  title"
+    "value value"
+    "gauge gauge";
+  column-gap: 0.75rem;
+  align-content: start;
+  padding: 1.15rem 1.25rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  text-align: left;
+  overflow: hidden;
+  animation: readingIn 0.5s var(--ease) both;
 }
 
-
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* franja de color del sensor en el borde superior */
+.weather-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
 }
 
+.card-temperatura { --accent: var(--temp); }
+.card-humedad     { --accent: var(--hum);  animation-delay: 0.05s; }
+.card-lluvia      { --accent: var(--rain); animation-delay: 0.1s; }
+.card-sol         { --accent: var(--sun);  animation-delay: 0.15s; }
 
-.card-temperatura {
-  background: linear-gradient(135deg, #d97706, #b45309); 
+.weather-card .icon {
+  grid-area: icon;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, white);
+  color: var(--accent);
+  line-height: 0;
 }
 
-.card-humedad {
-  background: linear-gradient(135deg, #10b981, #047857); 
+.weather-card .icon svg {
+  width: 32px;
+  height: 32px;
 }
-
-.card-lluvia {
-  background: linear-gradient(135deg, #60a5fa, #2563eb);
-}
-
-.card-sol {
-  background: linear-gradient(135deg, #fbbf24, #f59e0b); 
-}
-
 
 .weather-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  color: #ffffff;
+  grid-area: title;
+  align-self: center;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
 }
 
 .weather-card p {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: #ffffff;
+  grid-area: value;
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
 }
 
-.weather-card .icon {
-  margin: 0.5rem 0;
-  font-size: 2rem;
-  color: #ffffff;
+/* Escala: dónde cae la lectura dentro de su rango */
+.gauge {
+  grid-area: gauge;
+  margin-top: 1rem;
+}
+
+.gauge-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), rgba(20, 83, 45, 0.16) calc(10% - 1px) 10%),
+    var(--color-muted);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.8s var(--ease);
+}
+
+.gauge-scale {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .weather-card {
+    grid-template-columns: 1fr;
+    grid-template-areas: "icon" "title" "value" "gauge";
+    padding: 1rem;
+  }
+  .weather-card h3 { margin-top: 0.6rem; }
+  .weather-card p { margin-top: 0.4rem; font-size: 1.6rem; }
+}
+
+@keyframes readingIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

@@ -1,28 +1,135 @@
-.map-container {
-  height: 500px; 
-  width: 100%;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+.map-frame {
   position: relative;
-  background-color: #e2e8f0; 
 }
 
+.map-container {
+  height: 520px;
+  width: 100%;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  position: relative;
+  background-color: #1f3a26;
+  box-shadow: var(--shadow-md);
+}
+
+.map-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 61, 34, 0.88);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.map-badge svg {
+  color: var(--sprout);
+  font-size: 1.05rem;
+}
+
+@media (max-width: 760px) {
+  .map-container {
+    height: 380px;
+  }
+}
+
+/* --- Ficha emergente de parcela --- */
 .mapboxgl-popup {
-  max-width: 240px;
-  font-family: 'Segoe UI', sans-serif;
-  color: #0f172a; 
+  max-width: 280px !important;
+  font-family: var(--font-body);
+  color: var(--ink);
   font-size: 14px;
+  line-height: 1.45;
 }
 
 .mapboxgl-popup-content {
-  background-color: #ffffff;
-  color: #0f172a; 
-  padding: 10px 12px;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: var(--panel);
+  color: var(--ink);
+  padding: 14px 16px 14px;
+  border-radius: var(--r-lg);
+  box-shadow: 0 18px 40px -10px rgba(10, 30, 15, 0.45);
+}
+
+.mapboxgl-popup-close-button {
+  font-size: 18px;
+  padding: 4px 9px;
+  color: var(--ink-soft);
 }
 
 .mapboxgl-popup-tip {
-  border-top-color: #ffffff !important;
+  border-top-color: var(--panel) !important;
 }
+
+.parcel-pop__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding-right: 1.25rem;
+}
+
+.parcel-pop__crop {
+  display: inline-block;
+  margin: 0.3rem 0 0.7rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: var(--leaf-deep);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.parcel-pop__info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0 0 0.8rem;
+}
+
+.parcel-pop__info dt {
+  color: var(--ink-soft);
+}
+
+.parcel-pop__info dd {
+  margin: 0;
+}
+
+.parcel-pop__readings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.parcel-pop__readings span {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.45rem 0.4rem;
+  background: #fff;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  border-top: 3px solid var(--line);
+}
+
+.parcel-pop__readings b {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.parcel-pop__readings .r-temp { border-top-color: var(--temp); }
+.parcel-pop__readings .r-hum  { border-top-color: var(--hum); }
+.parcel-pop__readings .r-rain { border-top-color: var(--rain); }
+.parcel-pop__readings .r-sun  { border-top-color: var(--sun); }

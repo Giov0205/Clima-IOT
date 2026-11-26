@@ -1,134 +1,183 @@
-
 .historial-panel {
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 2rem 2.5rem;
-  max-width: 1300px;
-  margin: 2rem auto;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
 }
 
 .historial-panel h2 {
-  font-size: 2.2rem;
-  font-weight: bold;
-  color: #0f172a;
-  margin-bottom: 2rem;
-  text-align: center;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
+.panel-sub {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
 
 .historial-header {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  justify-content: center;
+  gap: 0.75rem;
   align-items: center;
-  margin-bottom: 1.2rem;
-}
-
-.historial-panel select {
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  border: 1px solid #94a3b8;
-  font-size: 1rem;
-  background-color: #f1f5f9;
-  color: #0f172a;
 }
 
 .historial-panel button {
-  background: linear-gradient(to right, #0ea5e9, #3b82f6);
-  color: white;
-  padding: 0.6rem 1.4rem;
-  border-radius: 8px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  min-height: var(--tap);
+  padding: 0 1.2rem;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  font-weight: 700;
   font-size: 0.95rem;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.historial-panel button svg {
+  font-size: 1.1rem;
 }
 
 .historial-panel button:hover {
-  background: linear-gradient(to right, #0284c7, #2563eb);
-  transform: translateY(-1px);
+  background: var(--color-accent-strong);
+}
+
+.historial-panel button:active {
+  transform: translateY(1px);
 }
 
 .mensaje {
-  text-align: center;
-  color: #0f766e;
-  font-weight: 500;
-  margin-top: 0.5rem;
-}
-
-.cantidad {
-  text-align: center;
-  font-size: 0.95rem;
-  color: #475569;
-  margin-bottom: 1.5rem;
-}
-
-
-.graficas-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  margin-top: 2rem;
-  padding-bottom: 2rem;
-}
-
-.graficas-panel > div {
-  background: #f8fafc;
-  padding: 1.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  min-height: 420px;
-  transition: box-shadow 0.3s ease;
-  width: 100%;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.graficas-panel > div:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.graficas-panel h3 {
-  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--r-md);
+  background: #dcfce7;
+  color: var(--leaf-deep);
   font-weight: 600;
-  text-align: center;
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
 }
 
-.radar-chart {
-  max-width: 700px;
-  margin: 0 auto;
+.mensaje.mensaje-error {
+  background: #fbeae6;
+  color: var(--danger);
 }
 
-.recharts-responsive-container {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-
+/* --- Gráficas --- */
 .grafica-general {
-  background: #f8fafc;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-top: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  width: 100%;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-.grafica-general h3 {
-  font-size: 1.2rem;
+.chart-block {
+  min-width: 0;
+  padding: 1.35rem 1.35rem 0.85rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- Resumen por variable (gráficas pequeñas) --- */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.mini-chart {
+  --accent: var(--leaf);
+  min-width: 0;
+  padding: 0.85rem 0.9rem 0.25rem;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--accent) 5%, white);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, white);
+}
+
+.mini-temperatura { --accent: var(--temp); }
+.mini-humedad     { --accent: var(--hum); }
+.mini-lluvia      { --accent: var(--rain); }
+.mini-sol         { --accent: var(--sun); }
+
+.mini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.mini-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.mini-value {
+  font-size: 1.15rem;
   font-weight: 600;
-  color: #1e293b;
-  text-align: center;
-  margin-bottom: 1rem;
-  margin-top: 1.5rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.chart-wide {
+  grid-column: 1 / -1;
+}
+
+.chart-block h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chart-sub {
+  margin: 0.15rem 0 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.chart-block .recharts-legend-item-text {
+  color: var(--ink) !important;
+  font-size: 14px;
+}
+
+.chart-block .recharts-default-tooltip {
+  border-radius: var(--r-sm) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-body);
+}
+
+@media (max-width: 900px) {
+  .grafica-general {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .historial-panel h2 { font-size: 1.4rem; }
+  .chart-block { padding: 1rem 0.5rem 0.5rem; }
+  .chart-block h3, .chart-sub { padding: 0 0.5rem; }
 }

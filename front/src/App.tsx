@@ -12,7 +12,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import PreguntaSeguridad from "./pages/PreguntaSeguridad";
 
-// 🔐 RUTA PROTEGIDA - Solo verifica el token
+// RUTA PROTEGIDA - Solo verifica el token
 const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const token = localStorage.getItem("token");
   const location = useLocation();
@@ -24,7 +24,7 @@ const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   );
 };
 
-// 📌 DEFINICIÓN DE RUTAS
+// DEFINICIÓN DE RUTAS
 const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -49,10 +49,11 @@ const AppRoutes: React.FC = () => {
       <Route path="/register" element={<Register />} />
 
       
+      {/* Los módulos viven dentro del dashboard: /dashboard, /dashboard/mapa, /dashboard/parcelas... */}
       <Route
-        path="/dashboard"
+        path="/dashboard/*"
         element={
-          <PrivateRoute key={window.location.pathname}>
+          <PrivateRoute>
             <Dashboard />
           </PrivateRoute>
         }

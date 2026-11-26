@@ -1,5 +1,15 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import {
+  PiPlant,
+  PiGrains,
+  PiUser,
+  PiMapPin,
+  PiDrop,
+  PiTrash,
+  PiArrowsClockwise,
+  PiArchive,
+} from "react-icons/pi";
 import "../styles/parcelasEliminadas.css";
 
 interface Parcela {
@@ -33,7 +43,7 @@ const ParcelasEliminadas: React.FC = () => {
     setCargando(true);
     try {
       await axios.post("http://localhost:4000/parcel/sync");
-      await fetchEliminadas(); 
+      await fetchEliminadas();
     } catch (error) {
       console.error("Error al sincronizar parcelas", error);
     } finally {
@@ -55,40 +65,48 @@ const ParcelasEliminadas: React.FC = () => {
   return (
     <div className="panel-eliminadas">
       <div className="cabecera-panel">
-        <h2>Parcelas Eliminadas</h2>
+        <div>
+          <h2>Parcelas eliminadas</h2>
+          <p className="eslogan">No solo vemos lo que crece. También lo que se pierde.</p>
+        </div>
         <button className="btn-sincronizar" onClick={sincronizarParcelas} disabled={cargando}>
-          {cargando ? "Sincronizando..." : "🔄 Sincronizar"}
+          <PiArrowsClockwise aria-hidden="true" className={cargando ? "girando" : ""} />
+          {cargando ? "Sincronizando..." : "Sincronizar"}
         </button>
       </div>
-      <p className="eslogan">"No solo vemos lo que crece. También lo que se pierde."</p>
 
       <div className="lista-eliminadas">
         {parcelas.length === 0 ? (
-          <p className="mensaje-vacio">No hay parcelas eliminadas actualmente.</p>
+          <div className="mensaje-vacio">
+            <PiArchive aria-hidden="true" />
+            <p>No hay parcelas eliminadas actualmente.</p>
+          </div>
         ) : (
           parcelas.map((parcela) => (
             <div key={parcela.id} className="tarjeta-eliminada">
-              <h3>🪴 {parcela.nombre}</h3>
+              <h3>
+                <PiPlant aria-hidden="true" /> {parcela.nombre}
+              </h3>
 
               <div className="detalle-linea">
-                <span>🌾 Cultivo:</span> {parcela.tipo_cultivo}
+                <span><PiGrains aria-hidden="true" /> Cultivo</span> {parcela.tipo_cultivo}
               </div>
 
               <div className="detalle-linea">
-                <span>👨‍🌾 Responsable:</span> {parcela.responsable}
+                <span><PiUser aria-hidden="true" /> Responsable</span> {parcela.responsable}
               </div>
 
               <div className="detalle-linea">
-                <span>📍 Ubicación:</span> {parcela.ubicacion}
+                <span><PiMapPin aria-hidden="true" /> Ubicación</span> {parcela.ubicacion}
               </div>
 
               <div className="detalle-linea">
-                <span>💧 Último riego:</span> {formatearFecha(parcela.ultimo_riego)}
+                <span><PiDrop aria-hidden="true" /> Último riego</span> {formatearFecha(parcela.ultimo_riego)}
               </div>
 
               {parcela.updatedAt && (
-                <div className="detalle-linea">
-                  <span>🗑️ Eliminada el:</span> {formatearFecha(parcela.updatedAt)}
+                <div className="detalle-linea detalle-eliminada">
+                  <span><PiTrash aria-hidden="true" /> Eliminada el</span> {formatearFecha(parcela.updatedAt)}
                 </div>
               )}
             </div>
